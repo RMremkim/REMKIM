@@ -127,3 +127,24 @@
   .v81-catalog-choice { padding:20px; }
   .v81-catalog .section-title { font-size:clamp(1.7rem,7vw,2.4rem); overflow-wrap:anywhere; }
 }
+/* REMKİM V8.1 - MOBİL KART BAŞLIKLARI */
+
+@media (max-width:576px) {
+
+    .about-right .feature-card,
+    .why-grid .why-card {
+        min-width:0;
+        padding:24px 12px;
+    }
+
+    .about-right .feature-card h4,
+    .why-grid .why-card h3 {
+        font-size:clamp(14px,3.8vw,17px);
+        line-height:1.4;
+        text-align:center;
+        overflow-wrap:normal;
+        word-break:normal;
+        hyphens:none;
+    }
+
+}

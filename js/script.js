@@ -73,7 +73,7 @@ window.addEventListener("scroll",()=>{
 
         link.classList.remove("active");
 
-        if(link.getAttribute("href")==="#"+current){
+        if(current && new URL(link.href, location.href).pathname === location.pathname && new URL(link.href, location.href).hash === "#"+current){
 
             link.classList.add("active");
 
@@ -86,74 +86,28 @@ window.addEventListener("scroll",()=>{
 MOBILE MENU
 ==================================================*/
 
-const menuToggle=document.querySelector(".menu-toggle");
-const nav=document.querySelector(".main-nav");
-
-menuToggle.addEventListener("click",()=>{
-
-    nav.classList.toggle("active");
-
-});
-/*==================================================
-MENU TOGGLE ANIMATION
-==================================================*/
-
-menuToggle.addEventListener("click",()=>{
-
-    menuToggle.classList.toggle("active");
-
-});
-/*==================================================
-AUTO CLOSE MENU
-==================================================*/
-
-const menuLinks=document.querySelectorAll("nav a");
-
-menuLinks.forEach(link=>{
-
-    link.addEventListener("click",()=>{
-
-        nav.classList.remove("active");
-
-        menuToggle.classList.remove("active");
-
+const menuToggle = document.querySelector(".menu-toggle");
+const nav = document.querySelector(".main-nav");
+function setMenu(open) {
+    if (!nav || !menuToggle) return;
+    nav.classList.toggle("active", open);
+    menuToggle.classList.toggle("active", open);
+    menuToggle.setAttribute("aria-expanded", String(open));
+    menuToggle.setAttribute("aria-label", open ? "Menüyü Kapat" : "Menüyü Aç");
+}
+if (menuToggle && nav) {
+    menuToggle.addEventListener("click", () => setMenu(!nav.classList.contains("active")));
+    nav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => setMenu(false)));
+    document.addEventListener("click", e => {
+        if (!nav.contains(e.target) && !menuToggle.contains(e.target)) setMenu(false);
     });
-
-});
-/*==================================================
-CLICK OUTSIDE
-==================================================*/
-
-document.addEventListener("click",(e)=>{
-
-    if(
-
-        !nav.contains(e.target)
-
-        &&
-
-        !menuToggle.contains(e.target)
-
-    ){
-
-        nav.classList.remove("active");
-
-        menuToggle.classList.remove("active");
-
-    }
-
-});
-/*==================================================
-CLOSE MENU ON SCROLL
-==================================================*/
-
-window.addEventListener("scroll",()=>{
-
-    nav.classList.remove("active");
-
-    menuToggle.classList.remove("active");
-
-});
+    document.addEventListener("keydown", e => {
+        if (e.key === "Escape" && nav.classList.contains("active")) {
+            setMenu(false);
+            menuToggle.focus();
+        }
+    });
+}
 /*==================================================
 PAGE PROGRESS
 ==================================================*/
@@ -166,7 +120,7 @@ window.addEventListener("scroll",()=>{
 
     const docHeight=document.documentElement.scrollHeight-window.innerHeight;
 
-    const progress=(scrollTop/docHeight)*100;
+    const progress=docHeight > 0 ? (scrollTop/docHeight)*100 : 0;
 
     progressBar.style.width=progress+"%";
 
@@ -266,6 +220,7 @@ const expertiseData = {
             <div>Haddeleme</div>
             <div>Tel Çekme</div>
             <div>Soğuk Şekillendirme</div>
+            <div>REMTRIBOHYBRID® (AR-GE)</div>
             <div>REMLUBRIFLOW®</div>
             <div>REMGUARD®</div>
 
@@ -346,4 +301,26 @@ setTimeout(() => {
 
     });
 
+}
+
+// Statik sitede mesajı kullanıcı kendi e-posta uygulamasından gönderir.
+const contactRequest = document.getElementById("contact-request");
+if (contactRequest) {
+    contactRequest.addEventListener("submit", event => {
+        event.preventDefault();
+        if (!contactRequest.reportValidity()) return;
+        const data = new FormData(contactRequest);
+        const subject = "REMKİM – Proses değerlendirme ve teklif talebi";
+        const body = [
+            "Ad Soyad: " + data.get("name"),
+            "Firma: " + data.get("company"),
+            "Telefon: " + data.get("phone"),
+            "E-posta: " + data.get("email"),
+            "",
+            String(data.get("message"))
+        ].join("\n");
+        document.getElementById("contact-status").textContent =
+            "E-posta uygulamanız açılmadıysa aşağıdaki adres üzerinden doğrudan ulaşabilirsiniz. Mesaj otomatik olarak gönderilmez.";
+        window.location.href = "mailto:info@remkim.com.tr?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+    });
 }

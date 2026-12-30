@@ -1,0 +1,19 @@
+REMKİM WEB V9.3 — V8.1'DEN İTİBAREN TEK GÜNCELLEME
+
+Bu paket V8.1 üzerine V9, V9.1, V9.2 ve V9.3 değişikliklerini birlikte kurar.
+Önceki V9 paketlerinin kurulmuş olması gerekmez.
+
+1. Mevcut GitHub REMKIM klasörünüzü mümkünse yedekleyin.
+2. ZIP'i ayrı bir klasöre çıkartın.
+3. İçindeki HTML dosyalarını, css, js ve img klasörlerini mevcut REMKIM klasörüne kopyalayın.
+4. Klasörleri birleştirin ve aynı adlı dosyaları değiştirin. Klasörleri veya eski projenin tamamını silmeyin. ZIP dosyasını doğrudan GitHub'a yüklemeyin.
+5. GitHub Desktop üzerinden commit ve push yapın.
+6. Siteyi telefon ve bilgisayarda tekrar açarak urunler.html ve remtribohybrid.html sayfalarını kontrol edin. Gerekirse gizli sekmede açın.
+
+Yeni V9.3 stil dosyası, önceki V9 ve V9.1 stillerini birleştirir.
+Paket mevcut V8.1 temel dosyaları ve eski ürün görsellerini korur.
+Yeni ürün görselleri pakete dahildir. Butonlar normal akışta yer alır.
+Önceki V9 stil dosyalarının projede kalması sorun oluşturmaz.
+
+Not: Bu paketin temiz V8.1 kopyasına uygulanması ve dosya bağlantıları kontrol edildi.
+Gerçek tarayıcıda son görsel kontrol yapılmadı.

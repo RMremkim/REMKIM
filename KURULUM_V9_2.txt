@@ -1,0 +1,15 @@
+REMKİM WEB V9.2 — V9.1 ÜZERİNE GÜNCELLEME
+
+1. ZIP dosyasını ayrı bir klasörde açın.
+2. İçindeki urunler.html ve remtribohybrid.html dosyalarını GitHub REMKIM projesinin ana klasörüne kopyalayın.
+3. İçindeki css, js ve img klasörlerini mevcut aynı adlı klasörlerle birleştirin. Gelen aynı adlı dosyaları değiştirin.
+4. Eski projenin tamamını silmeyin. ZIP yalnızca değişen 5 dosyayı içerir.
+5. urunler.html ve remtribohybrid.html sayfalarını masaüstünde ve telefonda kontrol edin; ardından GitHub Desktop üzerinden commit ve push yapın.
+
+Değişiklikler:
+- REMTRIBOHYBRID ambalajı ve metinlerinde 25 kg ibaresi kaldırıldı.
+- Ürün kartındaki kalıcı mavi vurgu kaldırıldı.
+- Sürekli çoklu fonksiyonel kit akışı eklendi. Animasyon, ekranda görünürken kendiliğinden döner; hareket azaltma tercihi desteklenir.
+- Yeniden oynatma metni ve proses görselinin görünür alt yazısı kaldırıldı.
+
+Diğer sayfalar ve varlıklar korunur. Gerçek tarayıcıda son görsel kontrol henüz yapılmadı.
